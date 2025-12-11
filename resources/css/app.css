@@ -1,0 +1,14 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* أدوات بسيطة لضمان أن الجداول تأخذ كامل عرض الحاوية */
+.table-full { width: 100% !important; }
+.table-responsive { width: 100% !important; }
+
+/* خيار لتمديد المحتوى للحافة الكاملة عند الحاجة */
+.full-bleed {
+  width: 100vw;
+  margin-left: 50%;
+  transform: translateX(-50%);
+}

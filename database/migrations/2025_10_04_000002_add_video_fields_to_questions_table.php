@@ -1,0 +1,38 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::table('questions', function (Blueprint $table) {
+            if (!Schema::hasColumn('questions', 'video_url')) {
+                $table->string('video_url', 500)->nullable()->after('explanation_en');
+            }
+            if (!Schema::hasColumn('questions', 'video_visibility')) {
+                $table->enum('video_visibility', ['on_correct', 'on_wrong', 'always'])->default('always')->after('video_url');
+            }
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::table('questions', function (Blueprint $table) {
+            if (Schema::hasColumn('questions', 'video_visibility')) {
+                $table->dropColumn('video_visibility');
+            }
+            if (Schema::hasColumn('questions', 'video_url')) {
+                $table->dropColumn('video_url');
+            }
+        });
+    }
+};

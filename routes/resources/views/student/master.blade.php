@@ -1,0 +1,10 @@
+@include('student.include.header')
+@if(!View::hasSection('hide_navbar'))
+@include('student.include.navbar')
+@endif
+@yield('content')
+@if(!View::hasSection('hide_footer'))
+@include('student.include.footer')
+@else
+@include('student.include.scripts')
+@endif
